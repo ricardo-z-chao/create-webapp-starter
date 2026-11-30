@@ -1,0 +1,4 @@
+{
+  "*.{js,ts}": ["oxfmt --no-error-on-unmatched-pattern", "oxlint --fix --no-error-on-unmatched-pattern"],
+  "*.json": ["oxfmt --no-error-on-unmatched-pattern"]
+}

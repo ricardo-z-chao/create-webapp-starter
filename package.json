@@ -1,8 +1,25 @@
 {
   "name": "create-webapp-starter",
   "version": "1.0.0",
-  "type": "module",
-  "author": "ricardo <ricardo.z.chao@gmail.com>",
+  "private": "true",
   "license": "MIT",
+  "author": "ricardo <ricardo.z.chao@gmail.com>",
+  "type": "module",
+  "scripts": {
+    "prepare": "husky",
+    "typecheck": "tsc",
+    "lint": "oxlint --fix",
+    "format": "oxfmt"
+  },
+  "devDependencies": {
+    "@tsconfig/node24": "^24.0.6",
+    "@types/node": "^24.19.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "prettier": "3.10.1",
+    "typescript": "^7.0.2"
+  },
   "packageManager": "pnpm@10.28.2"
 }
