@@ -1,0 +1,8 @@
+{
+  "name": "create-webapp-starter",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "ricardo <ricardo.z.chao@gmail.com>",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.2"
+}
