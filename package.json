@@ -13,7 +13,7 @@
   ],
   "type": "module",
   "scripts": {
-    "prepare": "husky",
+    "prepare": "node .husky/install.js",
     "typecheck": "tsc",
     "lint": "oxlint --fix",
     "format": "oxfmt",
