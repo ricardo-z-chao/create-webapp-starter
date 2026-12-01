@@ -4,6 +4,13 @@
   "private": "true",
   "license": "MIT",
   "author": "ricardo <ricardo.z.chao@gmail.com>",
+  "bin": {
+    "create-webapp-starter": "bin/create-webapp-starter.js"
+  },
+  "files": [
+    "dist",
+    "bin"
+  ],
   "type": "module",
   "scripts": {
     "prepare": "husky",
