@@ -9,7 +9,8 @@ export default defineConfig({
   output: {
     file: 'dist/bundle.js',
     format: 'esm',
-    plugins: [terser()],
+    sourcemap: true,
+    plugins: [terser({ sourceMap: true })],
   },
-  plugins: [json(), resolve(), typescript()],
+  plugins: [json(), resolve(), typescript({ sourceMap: true })],
 });
