@@ -1,4 +1,6 @@
+import path from 'node:path';
 import { defineConfig } from 'rollup';
+import alias from '@rollup/plugin-alias';
 import json from '@rollup/plugin-json';
 import terser from '@rollup/plugin-terser';
 import resolve from '@rollup/plugin-node-resolve';
@@ -12,5 +14,12 @@ export default defineConfig({
     sourcemap: true,
     plugins: [terser({ sourceMap: true })],
   },
-  plugins: [json(), resolve(), typescript({ sourceMap: true })],
+  plugins: [
+    alias({
+      entries: [{ find: '@asset', replacement: path.resolve('asset') }],
+    }),
+    json(),
+    resolve(),
+    typescript({ sourceMap: true }),
+  ],
 });

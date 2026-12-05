@@ -1,6 +1,7 @@
 import type { SelectOptions, TextOptions, ConfirmOptions } from '@clack/prompts';
+import { getLanguage } from './utils/locales';
 
-enum QuestionId {
+export enum QuestionId {
   ProjectName = 'projectName',
   PackageManager = 'packageManager',
   Framework = 'framework',
@@ -63,16 +64,18 @@ export type Questions = {
   [QuestionId.Formatter]: SelectOptions<Formatter>;
 };
 
+const language = getLanguage();
+
 const questions: Questions = {
   [QuestionId.ProjectName]: {
-    message: '输入项目名称',
+    message: language[QuestionId.ProjectName].message,
     validate: (value) => {
-      if (!value || value.trim().length < 1) return '项目名不能为空';
+      if (!value || value.trim().length < 1) return language[QuestionId.ProjectName].invalid;
       return undefined;
     },
   },
   [QuestionId.PackageManager]: {
-    message: '选择包管理器',
+    message: language[QuestionId.PackageManager].message,
     options: [
       { value: PackageManager.Npm, label: 'npm' },
       { value: PackageManager.Pnpm, label: 'pnpm' },
@@ -81,27 +84,27 @@ const questions: Questions = {
     initialValue: PackageManager.Pnpm,
   },
   [QuestionId.Framework]: {
-    message: '选择开发框架',
+    message: language[QuestionId.Framework].message,
     options: [],
   },
   [QuestionId.Typescript]: {
-    message: 'TypeScript 支持',
+    message: language[QuestionId.Typescript].message,
   },
   [QuestionId.TailwindCSS]: {
-    message: 'Tailwind CSS 支持',
+    message: language[QuestionId.TailwindCSS].message,
   },
   [QuestionId.Linter]: {
-    message: '选择 linter 工具',
+    message: language[QuestionId.Linter].message,
     options: [
       { value: Linter.Eslint, label: 'eslint' },
       { value: Linter.Oxlint, label: 'oxlint' },
     ],
   },
   [QuestionId.Stylelint]: {
-    message: 'Stylelint 支持',
+    message: language[QuestionId.Stylelint].message,
   },
   [QuestionId.Formatter]: {
-    message: '选择格式化工具',
+    message: language[QuestionId.Formatter].message,
     options: [
       { value: Formatter.Prettier, label: 'prettier' },
       { value: Formatter.Oxfmt, label: 'oxfmt' },

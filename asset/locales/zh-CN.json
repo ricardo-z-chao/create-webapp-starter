@@ -1,0 +1,28 @@
+{
+  "projectName": {
+    "message": "输入项目名称：",
+    "invalid": "项目名不能为空"
+  },
+  "packageManager": {
+    "message": "选择包管理器："
+  },
+  "framework": {
+    "message": "选择开发框架："
+  },
+  "typescript": {
+    "message": "使用 TypeScript？"
+  },
+  "tailwindcss": {
+    "message": "使用 Tailwind CSS？"
+  },
+  "linter": {
+    "message": "选择 linter 工具："
+  },
+  "stylelint": {
+    "message": "使用 stylelint？"
+  },
+  "formatter": {
+    "message": "选择格式化工具："
+  },
+  "cancel": { "message": "操作被取消" }
+}

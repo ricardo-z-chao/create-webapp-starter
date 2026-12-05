@@ -3,6 +3,9 @@
   "files": ["oxlint.config.ts", "oxfmt.config.ts", "rollup.config.ts"],
   "include": ["src/**/*.ts", "bin/**/*.ts"],
   "compilerOptions": {
+    "paths": {
+      "@asset/*": ["./asset/*"]
+    },
     "noEmit": true,
     "module": "esnext",
     "moduleResolution": "bundler",

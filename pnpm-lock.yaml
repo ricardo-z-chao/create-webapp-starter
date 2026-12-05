@@ -11,7 +11,13 @@ importers:
       '@clack/prompts':
         specifier: ^1.9.0
         version: 1.9.0
+      os-locale:
+        specifier: ^8.0.0
+        version: 8.0.0
     devDependencies:
+      '@rollup/plugin-alias':
+        specifier: ^6.1.0
+        version: 6.1.0(rollup@4.69.1)
       '@rollup/plugin-json':
         specifier: ^6.1.0
         version: 6.1.0(rollup@4.69.1)
@@ -147,6 +153,13 @@ packages:
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
+
+  '@oxfmt/binding-linux-riscv64-musl@0.81.0':
+    resolution: {integrity: sha512-4QJhg7Tl6mc1WAcOKUomxVT+laKbxJjDaNGWzkRWTATmA1l4w4c0XqraIZBvM29VXlGQj+PvseLcSk9XFr2Hbw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
 
   '@oxfmt/binding-linux-s390x-gnu@0.81.0':
     resolution: {integrity: sha512-rbSQY9K1pS6v8JCJJNR1FE+qPSOLRnIS8HUVapi210M/FbrmWV/3in+S1wtA72YY0izcB7AuY7Wg3kQUQdziww==}
@@ -314,6 +327,15 @@ packages:
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
+
+  '@rollup/plugin-alias@6.1.0':
+    resolution: {integrity: sha512-+h2c23iC1a6VOaEdRo0TmRy6KPGee7Az/zT87f+51+5cSQ5amcDEcUFOpLuWyxgtFxVim55edNe4WnrWrRFMnA==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      rollup: ^4.0.0||^5.0.0
+    peerDependenciesMeta:
+      rollup:
+        optional: true
 
   '@rollup/plugin-json@6.1.0':
     resolution: {integrity: sha512-EGI2te5ENk1coGeADSIwZ7G2Q8CJS2sF120T7jLw4xFw9n7wIOXHo+kIYRAoVpJAN+kmqZSoO3Fp4JtoNF4ReA==}
@@ -579,6 +601,10 @@ packages:
     engines: {node: '>=22.22.1'}
     hasBin: true
 
+  os-locale@8.0.0:
+    resolution: {integrity: sha512-0hdyXRn0wSKMTHCo2CkPJdTKzIhg1Wb7DxJtkeD8M8rRXSwP2ZFRu4UiWBnkjPdRbL5X+AnUVXBE2SZOmkm3dg==}
+    engines: {node: '>=20'}
+
   oxfmt@0.81.0:
     resolution: {integrity: sha512-EIuSGUDB9hoHgppuQzTKI3DI1UJzPFTUrf3GGPqSef1tbdY1UNHsy240cOsPDxHFdvW6PJLr3WHS2RG1qvnd8Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -753,6 +779,9 @@ snapshots:
   '@oxfmt/binding-linux-riscv64-gnu@0.81.0':
     optional: true
 
+  '@oxfmt/binding-linux-riscv64-musl@0.81.0':
+    optional: true
+
   '@oxfmt/binding-linux-s390x-gnu@0.81.0':
     optional: true
 
@@ -830,6 +859,10 @@ snapshots:
 
   '@oxlint/binding-win32-x64-msvc@1.96.0':
     optional: true
+
+  '@rollup/plugin-alias@6.1.0(rollup@4.69.1)':
+    optionalDependencies:
+      rollup: 4.69.1
 
   '@rollup/plugin-json@6.1.0(rollup@4.69.1)':
     dependencies:
@@ -1007,6 +1040,8 @@ snapshots:
     optionalDependencies:
       yaml: 2.9.1
 
+  os-locale@8.0.0: {}
+
   oxfmt@0.81.0:
     dependencies:
       tinypool: 2.2.0
@@ -1022,6 +1057,7 @@ snapshots:
       '@oxfmt/binding-linux-arm64-musl': 0.81.0
       '@oxfmt/binding-linux-ppc64-gnu': 0.81.0
       '@oxfmt/binding-linux-riscv64-gnu': 0.81.0
+      '@oxfmt/binding-linux-riscv64-musl': 0.81.0
       '@oxfmt/binding-linux-s390x-gnu': 0.81.0
       '@oxfmt/binding-linux-x64-gnu': 0.81.0
       '@oxfmt/binding-linux-x64-musl': 0.81.0

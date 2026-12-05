@@ -2,6 +2,7 @@ import { cancel, confirm, isCancel, select, text } from '@clack/prompts';
 import type { ConfirmOptions, SelectOptions, TextOptions } from '@clack/prompts';
 import { Confirm, createQuestion, Select, Text } from './prompts';
 import type { Formatter, Framework, Linter, PackageManager, Question } from './prompts';
+import { getLanguage } from './utils/locales';
 
 async function init() {
   const first = createQuestion();
@@ -15,7 +16,7 @@ async function init() {
       answer = await select(cur.options as SelectOptions<PackageManager | Framework | Formatter | Linter>);
     }
     if (isCancel(answer)) {
-      cancel('操作被取消');
+      cancel(getLanguage().cancel.message);
       process.exit(0);
     }
   }

@@ -1,0 +1,30 @@
+{
+  "projectName": {
+    "message": "Enter project name:",
+    "invalid": "Project name cannot be empty"
+  },
+  "packageManager": {
+    "message": "Select a package manager:"
+  },
+  "framework": {
+    "message": "Select a framework:"
+  },
+  "typescript": {
+    "message": "Use TypeScript?"
+  },
+  "tailwindcss": {
+    "message": "Use Tailwind CSS?"
+  },
+  "linter": {
+    "message": "Select a linter:"
+  },
+  "stylelint": {
+    "message": "Use Stylelint?"
+  },
+  "formatter": {
+    "message": "Select a formatter:"
+  },
+  "cancel": {
+    "message": "The operation was cancelled"
+  }
+}

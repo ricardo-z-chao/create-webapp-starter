@@ -9,7 +9,8 @@
   },
   "files": [
     "dist",
-    "bin"
+    "bin",
+    "asset"
   ],
   "type": "module",
   "scripts": {
@@ -21,9 +22,11 @@
     "format": "oxfmt"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0"
+    "@clack/prompts": "^1.9.0",
+    "os-locale": "^8.0.0"
   },
   "devDependencies": {
+    "@rollup/plugin-alias": "^6.1.0",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-terser": "^1.0.2",
@@ -37,6 +40,9 @@
     "prettier": "3.10.1",
     "rollup": "^4.69.1",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=21.2.0"
   },
   "packageManager": "pnpm@10.28.2"
 }
