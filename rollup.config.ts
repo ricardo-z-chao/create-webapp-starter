@@ -8,12 +8,18 @@ import typescript from '@rollup/plugin-typescript';
 
 export default defineConfig({
   input: 'src/index.ts',
-  output: {
-    file: 'dist/bundle.js',
-    format: 'esm',
-    sourcemap: true,
-    plugins: [terser({ sourceMap: true })],
-  },
+  output: [
+    {
+      file: 'dist/bundle.js',
+      format: 'esm',
+      sourcemap: true,
+    },
+    {
+      file: 'dist/bundle.min.js',
+      format: 'esm',
+      plugins: [terser()],
+    },
+  ],
   plugins: [
     alias({
       entries: [{ find: '@asset', replacement: path.resolve('asset') }],

@@ -1,3 +1,3 @@
 #!/usr/bin/env node
 
-import '../dist/bundle.js';
+import '../dist/bundle.minjs';
