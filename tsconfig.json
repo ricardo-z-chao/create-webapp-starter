@@ -1,7 +1,7 @@
 {
   "extends": "@tsconfig/node24/tsconfig.json",
-  "files": ["oxlint.config.ts", "oxfmt.config.ts", "rollup.config.ts"],
-  "include": ["src/**/*.ts", "bin/**/*.ts"],
+  "files": ["oxlint.config.ts", "oxfmt.config.ts", "rollup.config.ts", "vitest.config.ts"],
+  "include": ["src/**/*.ts", "bin/**/*.ts", "__tests__/*.ts"],
   "compilerOptions": {
     "paths": {
       "@asset/*": ["./asset/*"]
