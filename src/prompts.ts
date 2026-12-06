@@ -1,4 +1,5 @@
-import type { SelectOptions, TextOptions, ConfirmOptions } from '@clack/prompts';
+import type { SelectOptions, TextOptions, ConfirmOptions, CommonOptions } from '@clack/prompts';
+import { confirm, select, text } from '@clack/prompts';
 import { getLanguage } from './utils/locales';
 
 export enum QuestionId {
@@ -15,7 +16,6 @@ export enum QuestionId {
 export enum PackageManager {
   Npm = 'npm',
   Pnpm = 'pnpm',
-  Yarn = 'yarn',
 }
 
 export enum Framework {
@@ -32,97 +32,192 @@ export enum Formatter {
   Oxfmt = 'oxfmt',
 }
 
-export abstract class Question {
-  id: QuestionId;
-  options: Questions[keyof Questions];
-  next: Question | null;
+export abstract class Question<T extends CommonOptions> {
+  private _id: QuestionId;
+  private _options: T;
+  private _next: Question<CommonOptions> | null = null;
 
-  constructor(id: QuestionId) {
-    this.id = id;
-    this.options = questions[id];
-    this.next = null;
+  constructor(id: QuestionId, options: T) {
+    this._id = id;
+    this._options = options;
   }
 
-  setNext(next: Question): Question {
-    this.next = next;
-    return this.next;
+  abstract prompt(): Promise<unknown>;
+
+  public get id(): QuestionId {
+    return this._id;
+  }
+
+  public set id(value: QuestionId) {
+    this._id = value;
+  }
+
+  public get options(): T {
+    return this._options;
+  }
+
+  public set options(value: T) {
+    this._options = value;
+  }
+
+  public get next(): Question<CommonOptions> | null {
+    return this._next;
+  }
+
+  public set next(value: Question<CommonOptions> | null) {
+    this._next = value;
+  }
+
+  public create(question: Question<CommonOptions>) {
+    this._next = question;
+    return question;
   }
 }
 
-export class Select extends Question {}
-export class Confirm extends Question {}
-export class Text extends Question {}
+class ProjectNameQuestion extends Question<TextOptions> {
+  constructor(options: TextOptions) {
+    super(QuestionId.ProjectName, options);
+  }
 
-export type Questions = {
-  [QuestionId.ProjectName]: TextOptions;
-  [QuestionId.PackageManager]: SelectOptions<PackageManager>;
-  [QuestionId.Framework]: SelectOptions<Framework>;
-  [QuestionId.Typescript]: ConfirmOptions;
-  [QuestionId.TailwindCSS]: ConfirmOptions;
-  [QuestionId.Linter]: SelectOptions<Linter>;
-  [QuestionId.Stylelint]: ConfirmOptions;
-  [QuestionId.Formatter]: SelectOptions<Formatter>;
-};
+  override prompt() {
+    return text(this.options);
+  }
+}
+
+class PackageManagerQuestion extends Question<SelectOptions<PackageManager>> {
+  constructor(options: SelectOptions<PackageManager>) {
+    super(QuestionId.PackageManager, options);
+  }
+
+  override prompt() {
+    return select(this.options);
+  }
+}
+
+class FrameworkQuestion extends Question<SelectOptions<Framework>> {
+  constructor(options: SelectOptions<Framework>) {
+    super(QuestionId.Framework, options);
+  }
+
+  override prompt() {
+    return select(this.options);
+  }
+}
+
+class TypescriptQuestion extends Question<ConfirmOptions> {
+  constructor(options: ConfirmOptions) {
+    super(QuestionId.Typescript, options);
+  }
+
+  override prompt() {
+    return confirm(this.options);
+  }
+}
+
+class TailwindCSSQuestion extends Question<ConfirmOptions> {
+  constructor(options: ConfirmOptions) {
+    super(QuestionId.TailwindCSS, options);
+  }
+
+  override prompt() {
+    return confirm(this.options);
+  }
+}
+
+class LinterQuestion extends Question<SelectOptions<Linter>> {
+  constructor(options: SelectOptions<Linter>) {
+    super(QuestionId.Linter, options);
+  }
+
+  override prompt() {
+    return select(this.options);
+  }
+}
+
+class StylelintQuestion extends Question<ConfirmOptions> {
+  constructor(options: ConfirmOptions) {
+    super(QuestionId.Stylelint, options);
+  }
+
+  override prompt() {
+    return confirm(this.options);
+  }
+}
+
+class FormatterQuestion extends Question<SelectOptions<Formatter>> {
+  constructor(options: SelectOptions<Formatter>) {
+    super(QuestionId.Formatter, options);
+  }
+
+  override prompt() {
+    return select(this.options);
+  }
+}
 
 const language = getLanguage();
 
-const questions: Questions = {
-  [QuestionId.ProjectName]: {
+export function createQuestion(): Question<CommonOptions> {
+  const first = new ProjectNameQuestion({
     message: language[QuestionId.ProjectName].message,
     validate: (value) => {
       if (!value || value.trim().length < 1) return language[QuestionId.ProjectName].invalid;
       return undefined;
     },
-  },
-  [QuestionId.PackageManager]: {
-    message: language[QuestionId.PackageManager].message,
-    options: [
-      { value: PackageManager.Npm, label: 'npm' },
-      { value: PackageManager.Pnpm, label: 'pnpm' },
-      { value: PackageManager.Yarn, label: 'yarn' },
-    ],
-    initialValue: PackageManager.Pnpm,
-  },
-  [QuestionId.Framework]: {
-    message: language[QuestionId.Framework].message,
-    options: [],
-  },
-  [QuestionId.Typescript]: {
-    message: language[QuestionId.Typescript].message,
-  },
-  [QuestionId.TailwindCSS]: {
-    message: language[QuestionId.TailwindCSS].message,
-  },
-  [QuestionId.Linter]: {
-    message: language[QuestionId.Linter].message,
-    options: [
-      { value: Linter.Eslint, label: 'eslint' },
-      { value: Linter.Oxlint, label: 'oxlint' },
-    ],
-  },
-  [QuestionId.Stylelint]: {
-    message: language[QuestionId.Stylelint].message,
-  },
-  [QuestionId.Formatter]: {
-    message: language[QuestionId.Formatter].message,
-    options: [
-      { value: Formatter.Prettier, label: 'prettier' },
-      { value: Formatter.Oxfmt, label: 'oxfmt' },
-    ],
-  },
-};
-
-export function createQuestion(): Question {
-  const first = new Text(QuestionId.ProjectName);
+  });
 
   first
-    .setNext(new Select(QuestionId.PackageManager))
-    .setNext(new Select(QuestionId.Framework))
-    .setNext(new Confirm(QuestionId.Typescript))
-    .setNext(new Confirm(QuestionId.TailwindCSS))
-    .setNext(new Select(QuestionId.Linter))
-    .setNext(new Confirm(QuestionId.Stylelint))
-    .setNext(new Select(QuestionId.Formatter));
+    .create(
+      new PackageManagerQuestion({
+        message: language[QuestionId.PackageManager].message,
+        options: [
+          { value: PackageManager.Npm, label: 'npm' },
+          { value: PackageManager.Pnpm, label: 'pnpm' },
+        ],
+        initialValue: PackageManager.Pnpm,
+      }),
+    )
+    .create(
+      new FrameworkQuestion({
+        message: language[QuestionId.Framework].message,
+        options: [{ value: Framework.None, label: 'none' }],
+        initialValue: Framework.None,
+      }),
+    )
+    .create(
+      new TypescriptQuestion({
+        message: language[QuestionId.Typescript].message,
+      }),
+    )
+    .create(
+      new TailwindCSSQuestion({
+        message: language[QuestionId.TailwindCSS].message,
+      }),
+    )
+    .create(
+      new LinterQuestion({
+        message: language[QuestionId.Linter].message,
+        options: [
+          { value: Linter.Eslint, label: 'eslint' },
+          { value: Linter.Oxlint, label: 'oxlint' },
+        ],
+        initialValue: Linter.Oxlint,
+      }),
+    )
+    .create(
+      new StylelintQuestion({
+        message: language[QuestionId.Stylelint].message,
+      }),
+    )
+    .create(
+      new FormatterQuestion({
+        message: language[QuestionId.Formatter].message,
+        options: [
+          { value: Formatter.Prettier, label: 'prettier' },
+          { value: Formatter.Oxfmt, label: 'oxfmt' },
+        ],
+        initialValue: Formatter.Oxfmt,
+      }),
+    );
 
   return first;
 }
