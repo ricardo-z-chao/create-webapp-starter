@@ -1,0 +1,15 @@
+# IDEA
+.idea/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Others
+node_modules/
+dist/
+*.local
+*.log
+TODOs.md
